@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Gift for Phyu Phyu Sone</title>
+    <style>
+        /* တစ်ကိုယ်ရည်လုံး နောက်ခံအရောင်ပြာနုလွင် */
+        body {
+            background: linear-gradient(135deg, #f5f7fa, #e4e8f0);
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow:auto;
+            color: #333;
+        }
+
+        /* Slide အားလုံးအတွက် တူညီသော အဖြူရောင် ကတ်ပြားပုံစံ */
+        .container {
+            display: none; /* အစမှာ အကုန်ဖုံးထားမည် */
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px 30px;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(160, 170, 190, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            max-width: 450px;
+            width: 90%;
+        }
+
+        /* ဖွင့်ထားသော Slide ကိုပဲ ပုံစံတူ ပေါ်စေခြင်း */
+        .active {
+            display: block;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        /* ပုံစံတူ ပုံအဝိုင်းကတ်ပြား */
+        .character-box {
+            margin: 10px auto 25px auto;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ff9a9e, #fecfef);
+            padding: 5px;
+            box-shadow: 0 8px 20px rgba(255, 154, 158, 0.3);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .character-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        h1 {
+            font-size: 1.4rem;
+            line-height: 1.7;
+            margin-bottom: 35px;
+            color: #4a4a4a;
+            font-weight: 600;
+        }
+
+        /* ပုံစံတူ လှပသော ခလုတ်ဒီဇိုင်း */
+        .btn-advance {
+            background: linear-gradient(45deg, #ff6b81, #ff4757);
+            color: white;
+            border: none;
+            padding: 14px 45px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(255, 71, 87, 0.3);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-advance:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 71, 87, 0.5);
+            background: linear-gradient(45deg, #ff4757, #ff6b81);
+        }
+
+        /* သားကြီးတောင်းဆိုထားတဲ့ အပန်းရောင် Box ပုံစံ */
+        .pink-note-box {
+            background: linear-gradient(135deg, #fff0f3, #ffe3e8);
+            border-left: 5px solid #ff4757;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.1);
+        }
+
+        .pink-note-box p {
+            margin: 0;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #d63031;
+            font-weight: 500;
+        }
+
+        .pink-note-box span {
+            display: block;
+            margin-top: 8px;
+            font-size: 0.95rem;
+            color: #ff4757;
+            font-style: italic;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+<!-- ================= SLIDE 1 (ပထမစာမျက်နှာ) ================= -->
+    <div id="slide1" class="container active">
+        <div class="character-box">
+            <img src="./image/bd for ma/banana.jpg" alt="Cute White Cat">
+        </div>
+        <h1>🎀 ဖူးဖူးအတွက်  အထူးပြင်ဆင်ထားတဲ့ 
+        မွေးနေ့လက်ဆောင်လေးရှိတယ်...
+
+        ဖွင့်ကြည့်မလား? 💖
+</h1>
+        <button class="btn-advance" onclick="goToSlide2()">
+            ကြည့်မယ် ✨
+        </button>
+    </div>
+
+    <!-- ================= SLIDE 2 (ဒုတိယစာမျက်နှာ) ================= -->
+    <div id="slide2" class="container">
+        <div class="character-box">
+            <img src="./image/bd for ma/dog.jpg" alt="Cute Cat Quiz">
+        </div>
+        <h1>😼 လက်ဆောင်ကို ဒီတိုင်းတော့ မရသေးဘူးနော်...   ဖူးဖူးရဲ့ ဉာဏ်ရည်ကို 
+        စမ်းသပ်ကြည့်ရအောင် ✨
+</h1>
+      <button class="btn-advance" onclick="startQuiz()">
+            OK 👌
+        </button>
+    </div>
+
+    <!-- ================= SLIDE 3 (တတိယစာမျက်နှာ - ဉာဏ်စမ်း) ================= -->
+    <div id="slide3" class="container">
+        <div class="character-box">
+            <img src="./image/bd for ma/panda.jpg" alt="Cute Cat Riddle">
+        </div>
+        <h1 style="margin-bottom: 20px;">မင်းမှာ ၈ လီတာပုံးတစ်ပုံး၊ ၅ လီတာပုံးတစ်ပုံး ရှိတယ်။ ရေက အကန့်အသတ်မရှိယူလို့ရတယ်။ ၄ လီတာတိတိကို ဘယ်လိုတိုင်းမလဲ?</h1>
+        
+        <div class="pink-note-box">
+           💌 အဖြေသိရင် <br>ချာကူးဆီ တစ်နည်းနည်းနဲ့ <br>
+            အဖြေလှမ်းပို့လိုက်နော်
+        </p>
+
+        <span>
+            (မှတ်ချက် - Ai သုံးရင် အလုပ်မရပါစေနဲ့ 😼)
+        </span>
+
+
+        </div>
+    </div>
+
+    <script>
+        // Slide 1 ကနေ Slide 2 ကို ပြောင်းပေးတဲ့ စနစ်
+        function goToSlide2() {
+            document.getElementById('slide1').classList.remove('active');
+            document.getElementById('slide2').classList.add('active');
+        }
+
+        // OK နှိပ်ရင် Slide 2 ကိုပိတ်ပြီး Slide 3 ကို ဖွင့်ပေးမည့်စနစ်
+        function startQuiz() {
+            document.getElementById('slide2').classList.remove('active');
+            document.getElementById('slide3').classList.add('active');
+        }
+    </script>
+
+</body>
+</html>
